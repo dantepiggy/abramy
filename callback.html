@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connected – Abramy</title><link rel="stylesheet" href="style.css"></head><body><main><header><a href="./">🍓 Abramy</a></header><nav><a href="./">Home</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav>
+<h1>TikTok authorization</h1>
+<div id="ok" hidden>
+<p>✅ TikTok sent back an authorization code. Copy it and give it to Claude to finish connecting. It expires after a few minutes and works only once.</p>
+<span class="code" id="code"></span>
+<p><button id="copy">Copy code</button></p>
+</div>
+<div id="err" hidden class="card"><p><strong>Authorization didn't finish.</strong></p><p id="errmsg"></p></div>
+<div id="none"><p>This page receives the code TikTok sends after you approve Abramy. No code was found in this link.</p></div>
+<script>
+const p=new URLSearchParams(location.search);
+const code=p.get('code'), error=p.get('error');
+if(code){document.getElementById('none').hidden=true;document.getElementById('ok').hidden=false;document.getElementById('code').textContent=code;
+document.getElementById('copy').onclick=()=>navigator.clipboard.writeText(code).then(()=>{document.getElementById('copy').textContent='Copied'});}
+else if(error){document.getElementById('none').hidden=true;document.getElementById('err').hidden=false;document.getElementById('errmsg').textContent=error+(p.get('error_description')?': '+p.get('error_description'):'');}
+</script>
+<footer>Abramy · Contact: <a href="mailto:dantepig74@gmail.com">dantepig74@gmail.com</a></footer></main></body></html>
